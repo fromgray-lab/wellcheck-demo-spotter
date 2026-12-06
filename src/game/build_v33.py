@@ -64,6 +64,8 @@ LOOP_OVR = [
   ('m2c', 'task', '개별 발송 — 번호 입력 후 <b>초대장 발송</b> 버튼'),
   ('m0e', 'task', '① 우클릭 메뉴 — <b>HIRA e-Form Agent 로그인</b>'),
   ('m0h', 'task', '로그인 확인 — 작업표시줄 <b>파란 심평원 아이콘</b>'),
+  # v72 (2026-12-07): la4에서 2명이 체크박스 대신 '보내기' 버튼을 눌러 틀림(10-23·11-10) — 규칙 L4
+  ('la4', 'task', '일만사 환자, 보내기 전 확인 — <b>교육 자료로 보내기</b> 체크박스'),
 ]
 import json as _json
 src = rep(src, "\n/* 초기화 */", "\n/* 루프 런타임 덮어쓰기 */\n(function(){ const L=" + _json.dumps(LOOP_OVR, ensure_ascii=False) + "; L.forEach(([id,k,v])=>{ const s=STEPS.find(x=>x.id===id); if(s) s[k]=v; }); })();\n/* 초기화 */")

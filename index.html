@@ -1053,7 +1053,7 @@ body:has(#overlayHost .g-panel) #play>#dialog{visibility:hidden}
     <div class="corner"><button type="button" class="g-btn" id="btnBoard">마스터 현황표</button><button type="button" class="g-btn" id="btnRecords">기록실</button></div>
     <button type="button" class="g-btn tail" id="btnHow">게임방법</button>
     <button type="button" class="g-btn tail green" id="btnStart">▶ 게임시작</button>
-    <div class="credit">© 2026 New Business Strategy Team. All rights reserved. <span id="verTag" title="업데이트 노트는 게임방법 안에">v71</span></div>
+    <div class="credit">© 2026 New Business Strategy Team. All rights reserved. <span id="verTag" title="업데이트 노트는 게임방법 안에">v72</span></div>
   </div>
 </section>
 
@@ -1320,6 +1320,7 @@ body:has(#overlayHost .g-panel) #play>#dialog{visibility:hidden}
     <div class="sites" id="siteLegend"></div>
     <p class="kbd" style="margin:10px 0 0">전체 완주 점수 = 100 − 오답×5 − 찬스×8. S 100 · A 90↑ · B 75↑ · C 60↑ · D · F(원장님 퇴장). 시간 초과도 오답 1회. 👀 시범은 정답과 멘트를 보여주는 자동 재생.</p>
     <details class="changelog"><summary>🆕 업데이트 노트 (최근)</summary><ul>
+      <li><b>v72</b> 🔁 오답 데이터 반영 — 리브레 「교육 자료로 보내기」에서 체크박스 대신 옆의 '보내기' 버튼을 누르던 문제에, 누를 대상(체크박스)과 순서(보내기 전)를 명시</li>
       <li><b>v71</b> 🔁 일간 자동 점검(규칙 L10) — 시트로 보낸 기록·의견이 중간에 유실되면 '보냄' 표시 때문에 다시 보내지 않던 구멍을 막음: 접속할 때 시트에 실제로 도착했는지 확인하고, 없으면 이 기기 보관분을 자동으로 다시 보냄</li>
       <li><b>v70</b> 🔁 일간 자동 점검(규칙 L9) — 순서 맞추기를 끝낸 화면에 👍/👎 원탭을 넣고, 결과가 카드 목록 아래에 묻혀 폰에서 안 보이던 것을 끝나는 즉시 화면 안으로 올려 보여 주게</li>
       <li><b>v69</b> 🔁 일간 자동 점검(규칙 L9) — 따라하기·복습을 끝낸 화면에도 👍/👎 원탭을 넣어, 연습 모드에서도 한 번 눌러 의견을 남길 수 있게</li>
@@ -3291,7 +3292,7 @@ async function recoverFb63(){ if(localStorage.getItem('dsg_fb_rec63')) return; i
   localStorage.setItem('dsg_fb_rec63', String(n)); if(n) try{ toast('예전에 남기신 의견 '+n+'건을 다시 보냈어요 🙏'); }catch(e){} }
 
 /* 루프 런타임 덮어쓰기 */
-(function(){ const L=[["h2", "task", "성명 \"테스트\" 환자를 찾는 <b>조회</b> 버튼"], ["h5", "task", "참여자 정보를 불러오는 <b>조회</b> 버튼"], ["h6", "task", "<b>차감신청</b> 버튼으로 신청 창을 여세요"], ["ze3", "task", "바구니에 담긴 상태 — <b>교육자료 발송</b> 버튼"], ["m4b", "task", "바구니에 담긴 상태 — <b>교육자료 발송</b> 버튼"], ["m2c", "task", "개별 발송 — 번호 입력 후 <b>초대장 발송</b> 버튼"], ["m0e", "task", "① 우클릭 메뉴 — <b>HIRA e-Form Agent 로그인</b>"], ["m0h", "task", "로그인 확인 — 작업표시줄 <b>파란 심평원 아이콘</b>"]]; L.forEach(([id,k,v])=>{ const s=STEPS.find(x=>x.id===id); if(s) s[k]=v; }); })();
+(function(){ const L=[["h2", "task", "성명 \"테스트\" 환자를 찾는 <b>조회</b> 버튼"], ["h5", "task", "참여자 정보를 불러오는 <b>조회</b> 버튼"], ["h6", "task", "<b>차감신청</b> 버튼으로 신청 창을 여세요"], ["ze3", "task", "바구니에 담긴 상태 — <b>교육자료 발송</b> 버튼"], ["m4b", "task", "바구니에 담긴 상태 — <b>교육자료 발송</b> 버튼"], ["m2c", "task", "개별 발송 — 번호 입력 후 <b>초대장 발송</b> 버튼"], ["m0e", "task", "① 우클릭 메뉴 — <b>HIRA e-Form Agent 로그인</b>"], ["m0h", "task", "로그인 확인 — 작업표시줄 <b>파란 심평원 아이콘</b>"], ["la4", "task", "일만사 환자, 보내기 전 확인 — <b>교육 자료로 보내기</b> 체크박스"]]; L.forEach(([id,k,v])=>{ const s=STEPS.find(x=>x.id===id); if(s) s[k]=v; }); })();
 /* v69 따라하기·복습 끝 원탭 의견 */
 function pfbHtml(){ return '<div class="fb" id="fbCard"><div class="fbt"><span>📝 이 연습, 어땠나요?</span><span class="thumbs"><button type="button" data-t="up" title="좋아요">👍</button><button type="button" data-t="down" title="별로예요">👎</button></span></div></div>'; }
 function pfbBind(host, kind, id){ const c=host.querySelector('#fbCard'); if(!c) return; const r=(S.stageRes&&S.stageRes[id])||{}; fbQuick(c, kind==='guide'?'guide':'review', {stars:0, wrong:r.wrong||0, steps:[]});
